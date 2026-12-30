@@ -332,7 +332,7 @@ class SepoliaTokenClaimer:
             signed_txn = self.web3.eth.account.sign_transaction(transaction, self.private_key.get())
             
             # 发送交易
-            tx_hash = self.web3.eth.send_raw_transaction(signed_txn.rawTransaction)
+            tx_hash = self.web3.eth.send_raw_transaction(signed_txn.raw_transaction)
             tx_hash_hex = tx_hash.hex()
             
             self.log_message(f"📤 交易已发送: {tx_hash_hex}")
